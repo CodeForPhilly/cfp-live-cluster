@@ -41,6 +41,13 @@ patches:
       - op: add
         path: /data/CFP_SCHEDULED_PURGE
         value: "true"
+      # Slack workspace id for the site's own read-only Slack app. With
+      # SLACK_BOT_TOKEN (in codeforphilly-secrets) it turns on automatic Slack
+      # account linking once a release carrying codeforphilly-ng #270 is
+      # deployed. Both are ignored by releases before that.
+      - op: add
+        path: /data/SLACK_TEAM_ID
+        value: T03NV85SZ
   # Release tags are immutable; don't re-pull on every pod start.
   - target:
       group: apps
