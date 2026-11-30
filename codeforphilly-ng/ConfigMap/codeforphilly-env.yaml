@@ -15,6 +15,7 @@ data:
   NODE_ENV: production
   NODE_OPTIONS: '--max-old-space-size=512'
   PORT: '3001'
+  SLACK_TEAM_ID: T03NV85SZ
   STORAGE_BACKEND: filesystem
 kind: ConfigMap
 metadata:
