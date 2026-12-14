@@ -3,6 +3,7 @@ data:
   CFP_APPLICATION_SWEEP: 'true'
   CFP_DATA_BRANCH: published
   CFP_DATA_REPO_PATH: /app/data
+  CFP_EVENT_REMINDERS: 'true'
   CFP_NOTIFICATION_FROM: Code for Philly <notifications@codeforphilly.org>
   CFP_PRIVATE_STORAGE_PATH: /app/private-storage
   CFP_SCHEDULED_PURGE: 'true'
