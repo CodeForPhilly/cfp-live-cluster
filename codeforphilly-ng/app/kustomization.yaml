@@ -21,7 +21,7 @@ resources:
 
 images:
   - name: ghcr.io/codeforphilly/codeforphilly-ng
-    newTag: v0.16.1
+    newTag: v0.16.2
 
 patches:
   # Public host. Flipped from next.codeforphilly.org in the same commit that
@@ -47,6 +47,13 @@ patches:
       # (codeforphilly-ng #278, v0.16.1 and later; off by default).
       - op: add
         path: /data/CFP_APPLICATION_SWEEP
+        value: "true"
+      # The event reminder sweep (the week and day reminders to an event's
+      # RSVPs) runs in production only, for the same reason: it stamps a
+      # reminder as sent before sending (codeforphilly-ng #280, v0.16.2 and
+      # later; off by default).
+      - op: add
+        path: /data/CFP_EVENT_REMINDERS
         value: "true"
       # Slack workspace id for the site's own read-only Slack app. With
       # SLACK_BOT_TOKEN (in codeforphilly-secrets) it turns on automatic Slack
