@@ -21,7 +21,7 @@ resources:
 
 images:
   - name: ghcr.io/codeforphilly/codeforphilly-ng
-    newTag: v0.16.0
+    newTag: v0.16.1
 
 patches:
   # Public host. Flipped from next.codeforphilly.org in the same commit that
@@ -40,6 +40,13 @@ patches:
       # second destructive writer (codeforphilly-ng #255).
       - op: add
         path: /data/CFP_SCHEDULED_PURGE
+        value: "true"
+      # The application sweep (admin notices, the 14-day reminder, the 30-day
+      # close) runs in production only, for the same reason: it stamps a
+      # notice as sent before sending, and the sandbox has no mail token
+      # (codeforphilly-ng #278, v0.16.1 and later; off by default).
+      - op: add
+        path: /data/CFP_APPLICATION_SWEEP
         value: "true"
       # Slack workspace id for the site's own read-only Slack app. With
       # SLACK_BOT_TOKEN (in codeforphilly-secrets) it turns on automatic Slack
