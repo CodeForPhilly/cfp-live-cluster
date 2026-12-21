@@ -10,7 +10,7 @@ metadata:
   name: code-for-philly
   namespace: code-for-philly
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/instance: code-for-philly
