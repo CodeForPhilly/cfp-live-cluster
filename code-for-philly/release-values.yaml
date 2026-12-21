@@ -4,6 +4,10 @@ site:
   canonicalHostname: codeforphilly.org
   # canonicalHostname: codeforphilly.live.k8s.phl.io
 
+  # Scaled to zero on 2026-12-21: the legacy site is no longer needed running.
+  # Its two volumes (site 10Gi, database 50Gi) stay. Set back to 1 to bring it up.
+  replicaCount: 0
+
   image:
     repository: ghcr.io/codeforphilly/codeforphilly.org
     tag: 1.3.17
